@@ -149,12 +149,27 @@ h1{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .badge i{width:6px;height:6px;border-radius:50%;background:var(--text-3)}
 .row[data-status="andamento"] .badge{color:var(--ambar);border-color:rgba(229,169,59,.35);background:rgba(229,169,59,.08)}
 .row[data-status="andamento"] .badge i{background:var(--ambar)}
-.acoes{display:flex;gap:2px;opacity:0;transition:opacity .12s}
-.row:hover .acoes,.acoes:focus-within,.row[data-hoje="1"] .acoes{opacity:1}
+.acoes{display:flex;gap:2px;align-items:flex-start}
 .acoes button{height:24px;min-width:26px;border-radius:6px;display:grid;place-content:center;color:var(--text-3);transition:all .12s}
 .acoes button:hover{background:var(--line);color:var(--text)}
 .acoes .abrir{display:flex;align-items:center;gap:5px;padding:0 8px;font-size:12px;border:1px solid var(--line-2)}
-.row:not(:hover) .acoes .abrir:not(:focus-visible),.row:not(:hover) .acoes .del:not(:focus-visible){visibility:hidden}
+.row:not(:hover) .acoes .del:not(:focus-visible),
+.row:not(:hover) .acoes .sol[aria-pressed="false"]:not(:focus-visible){visibility:hidden}
+.acoes .anexar{border:1px solid var(--line-2)}
+.miniaturas{grid-column:3/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.mini-thumb{width:66px;height:46px;border-radius:6px;overflow:hidden;border:1px solid var(--line-2);background:var(--surface-2);display:grid;place-content:center;color:var(--text-3);position:relative;flex:none;transition:border-color .12s}
+.mini-thumb:hover{border-color:var(--accent)}
+.mini-thumb img{width:100%;height:100%;object-fit:cover;display:block;grid-area:1/1}
+.mini-thumb .play{grid-area:1/1;display:grid;place-content:center;background:rgba(5,7,11,.4);color:#fff;width:100%;height:100%}
+.mini-thumb.mais{font-family:var(--mono);font-size:12px;color:var(--text-2)}
+.mini-wrap{position:relative;display:inline-flex}
+.tirar-mini{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text-2);display:grid;place-content:center;opacity:0;transition:all .12s;z-index:2}
+.mini-wrap:hover .tirar-mini,.tirar-mini:focus-visible{opacity:1}
+.tirar-mini:hover{background:var(--rubi);border-color:var(--rubi);color:#fff}
+.mini-thumb.perdido img{display:none}
+.mini-thumb.perdido img{display:none}
+.mini-thumb.perdido::after{content:'!';font-family:var(--mono);color:var(--ambar);font-size:15px}
+.b-midia.perdido{position:relative}
 .acoes .sol[aria-pressed="true"]{color:var(--ambar)}
 .acoes .del:hover{color:var(--rubi)}
 .marcador{height:2px;background:var(--accent);border-radius:2px;margin:1px 8px}
@@ -254,7 +269,7 @@ h1{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .url-box input{flex:1;min-width:0;background:var(--surface-2);border:1px solid var(--line-2);border-radius:7px;padding:7px 10px;font-size:13.5px}
 .url-box input:focus{outline:none;border-color:var(--accent)}
 .url-box button{background:var(--accent);color:#fff;border-radius:7px;padding:0 14px;font-size:13px;font-weight:500}
-.b-ferr{position:absolute;top:8px;right:8px;display:flex;gap:4px;opacity:0;transition:opacity .15s}
+.b-ferr{position:absolute;top:8px;right:8px;display:flex;gap:4px;opacity:.6;transition:opacity .15s}
 .bloco:hover .b-ferr,.b-ferr:focus-within{opacity:1}
 .b-ferr button{width:28px;height:28px;border-radius:7px;background:rgba(13,15,20,.85);border:1px solid var(--line-2);display:grid;place-content:center;color:var(--text-2);backdrop-filter:blur(6px)}
 .b-ferr button:hover{color:var(--text)}
@@ -265,7 +280,14 @@ h1{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .bloco hr{border:0;border-top:1px solid var(--line-2)}
 .add-bloco{margin-top:10px;color:var(--text-3);font-size:13.5px;padding:6px 4px;border-radius:6px;display:flex;align-items:center;gap:8px;transition:all .12s}
 .add-bloco:hover{color:var(--text-2);background:var(--hover)}
-.p-dica{margin-top:22px;font-size:12.5px;color:var(--text-3);display:flex;gap:8px;align-items:center;cursor:default}
+.p-inserir{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.p-inserir button{display:flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid var(--line-2);border-radius:8px;font-size:12.5px;color:var(--text-2);transition:all .12s}
+.p-inserir button:hover{color:var(--text);border-color:var(--text-3);background:var(--hover)}
+.zona{margin-top:12px;width:100%;border:1.5px dashed var(--line-2);border-radius:10px;padding:20px;text-align:center;color:var(--text-3);font-size:12.5px;transition:all .15s}
+.zona b{display:block;color:var(--text-2);font-weight:500;font-size:13.5px;margin-bottom:3px}
+.zona:hover{border-color:var(--accent);background:rgba(91,140,255,.05)}
+.zona:hover b{color:var(--accent)}
+.p-dica{margin-top:20px;font-size:12.5px;color:var(--text-3);display:flex;gap:8px;align-items:center;cursor:default}
 .p-dica kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line-2);border-radius:4px;padding:0 5px}
 .menu-cmd{position:absolute;z-index:5;width:290px;max-height:330px;overflow-y:auto;background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px;padding:6px;box-shadow:0 18px 44px -10px rgba(0,0,0,.75)}
 .menu-cmd p{font-size:11px;color:var(--text-3);padding:4px 8px 6px;text-transform:uppercase;letter-spacing:.06em}
@@ -295,6 +317,8 @@ h1{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
   .row{grid-template-columns:18px 1fr auto}
   .pega{display:none}
   .badge-wrap{grid-column:2;grid-row:2}
+  .miniaturas{grid-column:2/-1}
+  .tirar-mini{opacity:1}
   .acoes{opacity:1}
   .row:not(:hover) .acoes .abrir{visibility:visible}
   .rapido select{max-width:110px}
@@ -364,7 +388,9 @@ h1{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
     <div class="props" id="p-props"></div>
     <div class="blocos" id="p-blocos"></div>
     <button class="add-bloco" id="p-add"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Adicionar bloco</button>
-    <p class="p-dica">Digite <kbd>/</kbd> para inserir blocos · arraste fotos e vídeos para cá · cole prints com <kbd>Ctrl</kbd>+<kbd>V</kbd></p>
+    <div class="p-inserir" id="p-inserir"></div>
+    <button class="zona" id="p-zona"><b>Arraste fotos e vídeos para cá</b>ou clique para escolher do computador</button>
+    <p class="p-dica">Atalhos: digite <kbd>/</kbd> em qualquer linha para inserir blocos · cole prints com <kbd>Ctrl</kbd>+<kbd>V</kbd></p>
   </div>
   <div class="menu-cmd" id="menu-cmd" hidden></div>
   <input type="file" id="p-arquivo" multiple hidden>
@@ -398,7 +424,8 @@ const P={
   ampliar:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
   clipe:'<path d="M21 11l-8.6 8.6a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.6 8.6a2 2 0 0 1-2.8-2.8L15.5 7"/>',
   nota:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
-  painel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16"/>'
+  painel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16"/>',
+  play:'<path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/>'
 };
 const VISOES=[
   ['hoje','Hoje',t=>t.hoje],
@@ -482,23 +509,36 @@ const Midia={
   async apagar(id){ this.mem.delete(id); try{ await this.op('readwrite',st=>st.delete(id)); }catch(e){} }
 };
 const urls=new Map();
+let preferData=false;
 async function obterUrl(id){
   if(urls.has(id)) return urls.get(id);
   const blob=await Midia.ler(id); if(!blob) return null;
-  const u=URL.createObjectURL(blob); urls.set(id,u); return u;
+  let u;
+  if(preferData) u=await paraDataUrl(blob);
+  else { try{ u=URL.createObjectURL(blob); }catch(e){ u=await paraDataUrl(blob); } }
+  urls.set(id,u); return u;
+}
+function marcarPerdido(el){ const pai=el.closest('.bloco')||el.closest('.mini-thumb'); if(pai) pai.classList.add('perdido'); }
+async function usarData(id,el){
+  const blob=await Midia.ler(id);
+  if(!blob){ marcarPerdido(el); return; }
+  preferData=true;
+  const d=await paraDataUrl(blob); urls.set(id,d);
+  el.onerror=()=>{ el.onerror=null; marcarPerdido(el); };
+  el.src=d;
 }
 async function limparOrfas(){
   const usadas=new Set(); todas().forEach(t=>(t.blocos||[]).forEach(b=>b.midia&&usadas.add(b.midia)));
   for(const k of await Midia.chaves()) if(!usadas.has(k)) Midia.apagar(k);
 }
-async function reduzir(f){
+async function reduzir(f,max=1800,q=.88){
   if(f.type==='image/gif'||f.type==='image/svg+xml') return f;
   try{
-    const bmp=await createImageBitmap(f), max=1800, k=Math.min(1,max/Math.max(bmp.width,bmp.height));
-    if(k===1&&f.size<1.5e6) return f;
+    const bmp=await createImageBitmap(f), k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    if(k===1&&f.size<1.5e6&&q===.88) return f;
     const c=document.createElement('canvas'); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k);
     c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
-    const b=await new Promise(r=>c.toBlob(r,'image/webp',.88));
+    const b=await new Promise(r=>c.toBlob(r,'image/webp',q));
     return b&&b.size<f.size?b:f;
   }catch(e){ return f; }
 }
@@ -614,11 +654,26 @@ function renderGrupos(){
     html=`<div class="nada"><b>${m[0]}</b>${m[1]}</div>`;
   }
   $('#grupos').innerHTML=html;
+  carregarMidias($('#grupos'));
 }
 
 function resumoPagina(t){
   const bs=t.blocos||[];
-  return {anexos:bs.filter(b=>['imagem','video','embed'].includes(b.tipo)&&(b.midia||b.url)).length, texto:bs.some(b=>TEXTUAIS.includes(b.tipo)&&(b.texto||'').trim())};
+  return {anexos:bs.filter(b=>['imagem','video','embed'].includes(b.tipo)&&(b.midia||b.dados||b.url)).length, texto:bs.some(b=>TEXTUAIS.includes(b.tipo)&&(b.texto||'').trim())};
+}
+function idYoutube(u){ const e=embedDe(u)||''; const m=e.match(/youtube\.com\/embed\/([\w-]+)/); return m?m[1]:null; }
+function miniaturas(t){
+  const ms=(t.blocos||[]).filter(b=>['imagem','video','embed'].includes(b.tipo)&&(b.midia||b.dados||b.url));
+  if(!ms.length) return '';
+  const capa=b=>{
+    if(b.tipo==='imagem') return `<button class="mini-thumb" data-acao="ver" title="${esc(b.nome||'Imagem')}"><img ${b.dados?`src="${b.dados}"`:`data-midia="${b.midia}"`} alt=""></button>`;
+    if(b.tipo==='video') return `<button class="mini-thumb" data-acao="abrir" title="${esc(b.nome||'Vídeo')}">${ic(P.video,17)}</button>`;
+    const y=idYoutube(b.url);
+    return `<button class="mini-thumb" data-acao="abrir" title="${esc(b.url)}">${y?`<img src="https://img.youtube.com/vi/${y}/mqdefault.jpg" alt="" loading="lazy">`:''}<span class="play">${ic(P.play,14)}</span></button>`;
+  };
+  return `<div class="miniaturas">${ms.slice(0,4).map(b=>
+    `<span class="mini-wrap">${capa(b)}<button class="tirar-mini" data-acao="tirar" data-b="${b.id}" title="Remover anexo" aria-label="Remover anexo">${ic(P.x,12)}</button></span>`
+  ).join('')}${ms.length>4?`<button class="mini-thumb mais" data-acao="abrir" title="Ver todos">+${ms.length-4}</button>`:''}</div>`;
 }
 function linha(t){
   const aberta=t.status!=='concluida', r=resumoPagina(t);
@@ -629,10 +684,11 @@ function linha(t){
     <div class="txt" contenteditable="true" spellcheck="false" data-acao="editar">${esc(t.texto)}</div>
     <div class="badge-wrap">${ind}${aberta?`<button class="badge" data-acao="alternar" title="Alternar entre pendente e em andamento"><i></i>${ROTULO[t.status]}</button>`:''}</div>
     <div class="acoes">
-      <button class="abrir" data-acao="abrir" title="Abrir página da tarefa">${ic(P.painel,13)}Abrir</button>
+      <button class="abrir" data-acao="abrir" title="Abrir a página da tarefa">${ic(P.painel,13)}Abrir</button>
+      <button class="anexar" data-acao="anexar" title="Anexar foto ou vídeo" aria-label="Anexar foto ou vídeo">${ic(P.clipe,14)}</button>
       <button class="sol" data-acao="hoje" aria-pressed="${!!t.hoje}" title="${t.hoje?'Tirar de hoje':'Marcar para hoje'}" aria-label="${t.hoje?'Tirar de hoje':'Marcar para hoje'}">${ic(P.hoje)}</button>
       <button class="del" data-acao="excluir" title="Excluir" aria-label="Excluir tarefa">${ic(P.x,14)}</button>
-    </div></div>`;
+    </div>${miniaturas(t)}</div>`;
 }
 
 /* ---------- dashboard ---------- */
@@ -700,6 +756,17 @@ $('#grupos').addEventListener('click',e=>{
   if(acao==='dobrar'){ l.aberta=!l.aberta; g.classList.toggle('fechado',!l.aberta); b.setAttribute('aria-expanded',l.aberta); salvar(); }
   if(acao==='ver-feitas'){ l.verConcluidas=!l.verConcluidas; render(); }
   if(acao==='abrir') abrirPagina(row.dataset.id);
+  if(acao==='anexar'){ pendenteArquivo={tarefa:row.dataset.id}; const inp=$('#p-arquivo'); inp.accept='image/*,video/*'; inp.click(); }
+  if(acao==='tirar'){
+    const {t}=achar(row.dataset.id), i=t.blocos.findIndex(x=>x.id===b.dataset.b);
+    if(i>=0){
+      const bloco=t.blocos[i]; t.blocos.splice(i,1);
+      if(pagina===row.dataset.id) montarBlocos();
+      render(); avisar('Anexo removido',()=>{ t.blocos.splice(i,0,bloco); if(pagina===row.dataset.id) montarBlocos(); render(); });
+    }
+    return;
+  }
+  if(acao==='ver'){ const img=b.querySelector('img'); if(img&&img.getAttribute('src')) abrirLightbox(img.src); else abrirPagina(row.dataset.id); }
   if(acao==='concluir'){
     const {t}=achar(row.dataset.id), f=foto(t);
     if(t.status==='concluida'){ setStatus(t,'pendente'); render(); avisar('Tarefa reaberta'); return; }
@@ -858,8 +925,8 @@ function blocoHtml(b){
   switch(b.tipo){
     case 'titulo': return `<div class="bloco" data-b="${b.id}" data-tipo="titulo"><div class="b-txt${vz}" contenteditable="true" data-ph="Título">${txt}</div></div>`;
     case 'check': return `<div class="bloco${b.feito?' feito':''}" data-b="${b.id}" data-tipo="check"><button class="cx" aria-pressed="${!!b.feito}" aria-label="Marcar item">${ic(P.ok,11)}</button><div class="b-txt${vz}" contenteditable="true" data-ph="Item da lista">${txt}</div></div>`;
-    case 'imagem': return `<div class="bloco b-midia" data-b="${b.id}" data-tipo="imagem"><img data-midia="${b.midia}" alt="${esc(b.nome||'Imagem')}">${ferr(`<button data-bacao="ampliar" title="Ampliar" aria-label="Ampliar">${ic(P.ampliar,14)}</button>`)}</div>`;
-    case 'video': return `<div class="bloco b-midia" data-b="${b.id}" data-tipo="video"><video data-midia="${b.midia}" controls preload="metadata"></video>${ferr()}</div>`;
+    case 'imagem': return `<div class="bloco b-midia" data-b="${b.id}" data-tipo="imagem"><img ${b.dados?`src="${b.dados}"`:`data-midia="${b.midia}"`} alt="${esc(b.nome||'Imagem')}">${ferr(`<button data-bacao="ampliar" title="Ampliar" aria-label="Ampliar">${ic(P.ampliar,14)}</button>`)}</div>`;
+    case 'video': return `<div class="bloco b-midia" data-b="${b.id}" data-tipo="video"><video ${b.dados?`src="${b.dados}"`:`data-midia="${b.midia}"`} controls preload="metadata"></video>${ferr()}</div>`;
     case 'embed': {
       if(!b.url) return `<div class="bloco" data-b="${b.id}" data-tipo="embed"><div class="url-box"><input class="b-url" type="url" placeholder="Cole o link do YouTube, Vimeo, Loom ou Google Drive"><button data-bacao="ok-url">Inserir</button></div>${ferr()}</div>`;
       const e=embedDe(b.url);
@@ -872,8 +939,10 @@ function blocoHtml(b){
 function montarBlocos(){ const {t}=achar(pagina); $('#p-blocos').innerHTML=t.blocos.map(blocoHtml).join(''); carregarMidias($('#p-blocos')); }
 async function carregarMidias(raiz){
   for(const el of raiz.querySelectorAll('[data-midia]')){
-    const u=await obterUrl(el.dataset.midia);
-    if(u) el.src=u; else el.closest('.bloco').classList.add('perdido');
+    const id=el.dataset.midia, u=await obterUrl(id);
+    if(!u){ marcarPerdido(el); continue; }
+    el.onerror=()=>{ el.onerror=null; if(String(el.src).startsWith('data:')) marcarPerdido(el); else usarData(id,el); };
+    el.src=u;
   }
 }
 function focarEl(el){ el.focus(); const r=document.createRange(); r.selectNodeContents(el); r.collapse(false); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
@@ -971,23 +1040,25 @@ function navegarMenu(k){
 }
 $('#menu-cmd').addEventListener('mousedown',e=>{ const b=e.target.closest('[data-cmd]'); if(!b) return; e.preventDefault(); aplicarCmd(b.dataset.cmd); });
 $('#p-corpo').addEventListener('scroll',fecharMenu);
-function aplicarCmd(tipo){
-  const {t}=achar(pagina), i=t.blocos.findIndex(b=>b.id===menu.bloco), b=t.blocos[i];
+function aplicarCmd(tipo,id){
+  const bid=id||(menu&&menu.bloco); if(!bid||!pagina) return;
+  const {t}=achar(pagina), i=t.blocos.findIndex(b=>b.id===bid), b=t.blocos[i];
+  if(!b) return;
   fecharMenu(); b.texto='';
   if(TEXTUAIS.includes(tipo)){ b.tipo=tipo; trocarBloco(b); salvar(); return; }
   if(tipo==='divisor'){ b.tipo='divisor'; const nb={id:novoId(),tipo:'texto',texto:''}; t.blocos.splice(i+1,0,nb); montarBlocos(); focarBloco(nb.id); salvar(); return; }
   if(tipo==='embed'){ b.tipo='embed'; b.url=''; trocarBloco(b,false); const inp=document.querySelector(`#p-blocos [data-b="${b.id}"] .b-url`); if(inp) inp.focus(); salvar(); return; }
   b.tipo='texto'; trocarBloco(b,false);
-  pendenteArquivo={apos:b.id};
+  pendenteArquivo={apos:b.id,tarefa:pagina};
   const inp=$('#p-arquivo'); inp.accept=tipo==='imagem'?'image/*':'video/*'; inp.click();
 }
 $('#p-arquivo').addEventListener('change',e=>{
   const fs=[...e.target.files]; e.target.value='';
-  if(fs.length) inserirArquivos(fs,pendenteArquivo&&pendenteArquivo.apos,true);
-  pendenteArquivo=null;
+  const p=pendenteArquivo||{}; pendenteArquivo=null;
+  if(fs.length) inserirArquivos(fs,p.apos,!!p.apos,p.tarefa);
 });
-async function inserirArquivos(files,aposId,substituir){
-  const tid=pagina, {t}=achar(tid); if(!t) return;
+async function inserirArquivos(files,aposId,substituir,tarefaId){
+  const tid=tarefaId||pagina, {t}=achar(tid); if(!t) return;
   let pos=aposId?t.blocos.findIndex(b=>b.id===aposId):t.blocos.length-1;
   if(substituir&&pos>=0&&TEXTUAIS.includes(t.blocos[pos].tipo)&&!t.blocos[pos].texto){ t.blocos.splice(pos,1); pos--; }
   let n=0;
@@ -998,12 +1069,20 @@ async function inserirArquivos(files,aposId,substituir){
     const blob=tipo==='imagem'?await reduzir(f):f, mid=novoId();
     let modo;
     try{ modo=await Midia.salvar(mid,blob); }catch(err){ avisar('Sem espaço no navegador para este arquivo'); continue; }
-    if(modo==='memoria'&&!avisouMemoria){ avisouMemoria=true; setTimeout(()=>avisar('Este navegador não guarda anexos: eles somem ao recarregar'),1600); }
-    t.blocos.splice(++pos,0,{id:novoId(),tipo,midia:mid,nome:f.name}); n++;
+    const nb={id:novoId(),tipo,midia:mid,nome:f.name};
+    if(modo==='memoria'){
+      if(tipo==='imagem'){
+        let d=await paraDataUrl(blob);
+        if(d.length>520000){ d=await paraDataUrl(await reduzir(f,1100,.72)); }
+        if(d.length<=700000){ nb.dados=d; delete nb.midia; }
+      }
+      if(!nb.dados&&!avisouMemoria){ avisouMemoria=true; setTimeout(()=>avisar('Este navegador não guarda vídeos: eles somem ao recarregar'),1800); }
+    }
+    t.blocos.splice(++pos,0,nb); n++;
   }
   if(!n) return;
   garantirTextoFinal(t);
-  if(pagina===tid) montarBlocos();
+  if(pagina===tid) montarBlocos(); else render();
   salvar(); avisar(n===1?'Anexo adicionado':`${n} anexos adicionados`);
 }
 
@@ -1041,6 +1120,16 @@ $('#p-add').addEventListener('click',()=>{
   u.tipo='texto'; u.texto='/'; trocarBloco(u);
   abrirMenu(document.querySelector(`#p-blocos [data-b="${u.id}"] .b-txt`),'');
 });
+const INSERIR=[['imagem','Imagem'],['video','Vídeo'],['embed','Link de vídeo'],['check','Lista de verificação'],['titulo','Título'],['divisor','Divisor']];
+$('#p-inserir').innerHTML=INSERIR.map(([t,n])=>`<button data-inserir="${t}">${ic(P[t],14)}${n}</button>`).join('');
+function inserirTipo(tipo){
+  const {t}=achar(pagina); if(!t) return;
+  let u=t.blocos[t.blocos.length-1];
+  if(!(u&&TEXTUAIS.includes(u.tipo)&&!u.texto)){ u={id:novoId(),tipo:'texto',texto:''}; t.blocos.push(u); $('#p-blocos').insertAdjacentHTML('beforeend',blocoHtml(u)); }
+  aplicarCmd(tipo,u.id);
+}
+$('#p-inserir').addEventListener('click',e=>{ const b=e.target.closest('[data-inserir]'); if(b) inserirTipo(b.dataset.inserir); });
+$('#p-zona').addEventListener('click',()=>{ pendenteArquivo={tarefa:pagina}; const inp=$('#p-arquivo'); inp.accept='image/*,video/*'; inp.click(); });
 $('#p-fechar').addEventListener('click',fecharPagina);
 $('#fundo-painel').addEventListener('click',fecharPagina);
 $('#p-excluir').addEventListener('click',()=>{ const id=pagina; fecharPagina(); excluir(id,null); });
